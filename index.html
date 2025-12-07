@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GIT Multimedia & Graphics Quiz | බහුමාධ්‍ය ප්‍රශ්නාවලිය</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+
+
+    <style>
+        /* Global Font and Body Styling (Cinema Hall Background) */
+        body {
+            font-family: 'Arial', 'Noto Sans Sinhala', sans-serif;
+            background-color: #0d0d0d; /* Very dark background (Cinema Hall) */
+            background-image: radial-gradient(circle at center, #1c1c1c 0%, #0d0d0d 100%); /* Subtle radial gradient for depth */
+            color: #e2e8f0; 
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            perspective: 1000px; /* Enable 3D transform for concave effect */
+            position: relative;
+        }
+
+        /* --- 2. Sun and Moon with Faces (Top Corners) --- */
+        .sky-object {
+            position: absolute;
+            font-size: 40px;
+            font-family: 'Fredoka One', cursive; /* Use a stylized font for the face effect */
+            z-index: 100;
+            cursor: pointer;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        #sun {
+            top: 15px;
+            left: 15px;
+            color: #ffc107; /* Yellow */
+        }
+        #moon {
+            top: 15px;
+            right: 15px;
+            color: #b3e5fc; /* Light Blue */
+            transform: rotate(-15deg);
+        }
+
+        /* --- 3. Front Chairs/Audience Floor --- */
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px; /* Height of the audience floor/chairs */
+            background-color: #3e2723; /* Dark brown/maroon color for seats/floor */
+            box-shadow: inset 0 10px 15px rgba(0, 0, 0, 0.7);
+            z-index: -1; /* Keep it behind the main container */
+            border-top: 5px solid #ff9800; /* Subtle railing/separator */
+        }
+        
+        /* Container (Theater Screen Border + Concave Effect) */
+        .container {
+            background-color: #03045e; /* Deep blue/Cyan screen background */
+            padding: 35px 50px;
+            border-radius: 10px;
+            max-width: 900px;
+            width: 100%;
+            color: #e0f7fa; /* Light text on dark background */
+            
+            /* Theater Screen Border Effect */
+            border: 15px solid #4a148c; /* Purple/Maroon outer frame */
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.9), /* Strong shadow for depth */
+                0 0 100px rgba(0, 0, 0, 0.7),
+                inset 0 0 20px rgba(255, 255, 255, 0.1); /* Inner glow for screen effect */
+            transition: transform 0.3s ease, background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+            
+            /* --- Concave Effect --- */
+            transform: perspective(1000px) rotateY(1deg) scale(1.01); 
+            transform-style: preserve-3d;
+            border-radius: 20px / 10px; /* Slight oval shape for screen feel */
+        }
+        
+        /* --- Alternative Dark Theme (Green/Yellow) --- */
+        .alt-theme .container {
+            background-color: #004d40; /* Dark teal/green */
+            border: 15px solid #4a148c; 
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.9),
+                0 0 100px rgba(0, 0, 0, 0.7),
+                inset 0 0 20px rgba(0, 255, 0, 0.2); /* Green inner glow */
+        }
+
+        .alt-theme h1 {
+            color: #a7f3d0; /* Light green accent heading */
+        }
+        .alt-theme .header-controls {
+            border-bottom-color: #00796b;
+        }
+        .alt-theme .question-block:nth-child(odd) { background-color: #00897b; } 
+        .alt-theme .question-block:nth-child(even) { background-color: #00695c; } 
+        .alt-theme .option-label:hover { background-color: #64ffda; color: #000; } 
+        .alt-theme .progress-indicator { color: #ffeb3b; } /* Yellow indicator */
+        .alt-theme .question-block { border-left-color: #ffeb3b; }
+        .alt-theme .input-group { background-color: #00897b; border-color: #ffeb3b; }
+        .alt-theme #studentName { background-color: #004d40; border-color: #ffeb3b; }
+        .alt-theme .fib-input { background-color: #004d40; color: #fff; }
+        .alt-theme #langToggle, .alt-theme #themeToggle { background-color: #ffeb3b; color: #000; }
+        .alt-theme #langToggle:hover, .alt-theme #themeToggle:hover { background-color: #fdd835; }
+
+
+        /* Header and Title */
+        h1 {
+            color: #00bcd4; /* Cyan accent heading */
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .header-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #005f99; /* Dark border */
+            padding-bottom: 15px;
+        }
+        
+        .control-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Language and Theme Toggle Buttons */
+        #langToggle, #themeToggle {
+            padding: 8px 15px;
+            background-color: #ff9800; /* Orange toggle button */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        #langToggle:hover, #themeToggle:hover {
+            background-color: #f57c00;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #b3e5fc;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+        
+        /* Input Field (Name) adjustments for dark theme */
+        .input-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #90e0ef;
+            border-radius: 10px;
+            background-color: #0077b6; /* Dark cyan background */
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            color: #e0f7fa;
+            margin-bottom: 5px;
+        }
+
+        #studentName {
+            width: 100%;
+            padding: 12px;
+            background-color: #023e8a;
+            border: 1px solid #90e0ef;
+            color: #ffffff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Stepper Question View */
+        .question-stepper {
+            min-height: 250px;
+            position: relative;
+            overflow: hidden; 
+            padding-bottom: 20px;
+        }
+
+        /* NEW Animation: Question Zooms from Center */
+        @keyframes zoomInCenter {
+            0% {
+                opacity: 0;
+                transform: scale(0.5); /* Start zoomed out */
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question-block {
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 6px solid #ff9800; /* Orange accent bar */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            margin-bottom: 0;
+            animation: zoomInCenter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Apply zoom animation */
+            transform-origin: center center; /* Ensure zoom is from the center */
+        }
+        
+        /* Question block colors for dark theme */
+        .question-block:nth-child(odd) { background-color: #0077b6; } 
+        .question-block:nth-child(even) { background-color: #005f99; } 
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #e0f7fa;
+            line-height: 1.6;
+        }
+
+        /* Options/Inputs Styling for dark theme */
+        .option-label {
+            color: #e0f7fa;
+            display: block;
+            padding: 10px 15px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.2s;
+        }
+
+        .option-label:hover { background-color: #00bcd4; } /* Cyan hover */
+
+        .option-label input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.1);
+        }
+        
+        /* Fill-in-Blank/Puzzle Input */
+        .fib-input {
+            width: 80%;
+            padding: 10px;
+            background-color: #023e8a;
+            color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+            margin-top: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Navigation and Score Buttons */
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .nav-container button, #resetBtn, #downloadScoreBtn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .prev-btn {
+            background-color: #7b1fa2; /* Purple Previous */
+            color: white;
+        }
+        .prev-btn:hover { background-color: #4a148c; }
+        
+        .next-btn {
+            background-color: #ff9800; /* Orange Next */
+            color: white;
+        }
+        .next-btn:hover { background-color: #f57c00; }
+
+        .submit-btn {
+            background-color: #00bcd4; /* Cyan Submit */
+            color: white;
+            padding: 14px 30px;
+            font-size: 1.1em;
+        }
+        .submit-btn:hover { background-color: #0097a7; }
+
+        #resetBtn {
+            background-color: #d32f2f; /* Red Reset */
+            color: white;
+            margin-top: 20px;
+            width: 100%;
+        }
+        #resetBtn:hover { background-color: #c62828; }
+
+
+        /* Score Display */
+        .score-display {
+            margin-top: 40px;
+            padding: 25px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 10px;
+            border: 3px solid #ff9800; 
+            background-color: #555; 
+            color: #ffc107;
+            display: none;
+        }
+        .score-display.correct {
+            background-color: #1b5e20; /* Dark green for correct */
+            border-color: #4caf50;
+            color: #c8e6c9;
+        }
+
+        #downloadScoreBtn {
+            background-color: #4caf50; /* Green for download */
+            color: white;
+            margin-top: 15px;
+        }
+        #downloadScoreBtn:hover { background-color: #388e3c; }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ff9800; /* Orange indicator */
+        }
+    </style>
+</head>
+<body class="default-theme">
+    
+    <div id="sun" class="sky-object">☀️</div>
+    <div id="moon" class="sky-object">🌙</div>
+
+    <div class="container">
+        
+        <div class="header-controls">
+            <h1 id="quizTitle">A/L GIT Tute 03: Multimedia and Graphics Quiz</h1>
+            <div class="control-group">
+                <button type="button" id="themeToggle" data-theme="default">🎨 Theme</button>
+                <button type="button" id="langToggle" data-lang="en">සිංහලට මාරු කරන්න</button>
+            </div>
+        </div>
+
+        <p id="instructionText" class="instruction">Answer all 100 questions below based on your study note.</p>
+
+        <div class="input-group">
+            <label id="nameLabel" for="studentName">Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter your full name" required>
+        </div>
+
+        <hr>
+
+        <form id="quizForm">
+            <div id="progressIndicator" class="progress-indicator">Question 1 of 100</div>
+            
+            <div id="questionsContainer" class="question-stepper">
+                </div>
+
+            <div class="nav-container">
+                <button type="button" id="prevBtn" class="prev-btn" disabled>Previous</button>
+                <div id="actionBtnContainer">
+                    <button type="button" id="nextBtn" class="next-btn">Next</button>
+                    </div>
+            </div>
+        </form>
+
+        <button type="button" id="resetBtn">Reset Quiz</button>
+
+        <div id="scoreDisplay" class="score-display"></div>
+    </div>
+
+    <script>
+        // --- 1. QUIZ DATA (100 Bilingual Questions) ---
+        // Corrected Sinhala term: "kS;Hdkql+, uDÿldx. " -> "අවසර ලත් මෘදුකාංග"
+        const quizData = [
+            // --- Detailed Questions (Q001-Q025) ---
+            { id: 'Q001', type: 'mcq', answer: 'C', text_en: 'What is the integration of text, audio, visuals, and video called?', text_si: 'පෙළ, ශ්‍රව්‍ය, දෘශ්‍ය සහ වීඩියෝ ඒකාබද්ධ කිරීම හඳුන්වන්නේ කුමක් ලෙසද?', options: [{ id: 'A', en: 'Web Design', si: 'වෙබ් නිර්මාණකරණය' }, { id: 'B', en: 'Vector Graphic', si: 'වෙක්ටර් ග්‍රැෆික්ස්' }, { id: 'C', en: 'Multimedia', si: 'බහුමාධ්‍ය' }, { id: 'D', en: 'Antivirus', si: 'ප්‍රතිවයිරස' }] },
+            { id: 'Q002', type: 'tf', answer: 'False', text_en: 'Multimedia is used only for entertainment.', text_si: 'බහුමාධ්‍ය භාවිතා කරන්නේ විනෝදාස්වාදය සඳහා පමණි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q003', type: 'mcq', answer: 'A', text_en: 'Which graphic type is pixel-based (e.g., JPEG)?', text_si: 'පික්සල් පාදක ග්‍රාපික වර්ගය (උදා: JPEG) කුමක්ද?', options: [{ id: 'A', en: 'Raster', si: 'රාස්ටර්' }, { id: 'B', en: 'Vector', si: 'වෙක්ටර්' }, { id: 'C', en: 'Metafile', si: 'මෙටා ගොනුව' }, { id: 'D', en: '3D', si: '3D' }] },
+            { id: 'Q004', type: 'mcq', answer: 'B', text_en: 'Vector graphics are defined by:', text_si: 'වෙක්ටර් ග්‍රැෆික්ස් අර්ථ දැක්වෙන්නේ:', options: [{ id: 'A', en: 'Colored Dots', si: 'පාට තිත්' }, { id: 'B', en: 'Mathematical paths and curves', si: 'ගණිතමය මාර්ග සහ වක්‍ර' }, { id: 'C', en: 'Pixel density', si: 'පික්සල් ඝනත්වය' }, { id: 'D', en: 'Lossy compression', si: 'Lossy සම්පීඩනය' }] },
+            { id: 'Q005', type: 'puzzle', answer: 'SVG', text_en: 'What is the vector file format given as an example?', text_si: 'උදාහරණයක් ලෙස ලබා දී ඇති වෙක්ටර් ගොනු ආකෘතිය කුමක්ද?', options: [] },
+            { id: 'Q006', type: 'fib', answer: 'Photoshop', text_en: 'The software used for creating graphics is _____ and Illustrator.', text_si: 'ග්‍රාපික නිර්මාණය සඳහා භාවිතා කරන මෘදුකාංගය _____ සහ Illustrator වේ.', options: [] },
+            { id: 'Q007', type: 'tf', answer: 'True', text_en: 'Tools like Photoshop and Illustrator are applied in web design and advertising.', text_si: 'Photoshop සහ Illustrator වැනි මෙවලම් වෙබ් නිර්මාණකරණය සහ ප්‍රචාරණය සඳහා යොදා ගැනේ.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q008', type: 'mcq', answer: 'C', text_en: 'The Sinhala term for "Digital graphic" is:', text_si: '"Digital graphic" සඳහා වන සිංහල පදය:', options: [{ id: 'A', en: 'බහුමාධ්‍ය', si: 'බහුමාධ්‍ය' }, { id: 'B', en: 'වෙබ්', si: 'වෙබ්' }, { id: 'C', en: 'අංකිත ග්‍රාපික', si: 'අංකිත ග්‍රාපික' }, { id: 'D', en: 'මාර්ග', si: 'මාර්ග' }] },
+            { id: 'Q009', type: 'fib', answer: 'risk', text_en: 'Because every device is connected to the internet, the _____ of getting malware is high.', text_si: 'සෑම උපාංගයක්ම අන්තර්ජාලයට සම්බන්ධ වී ඇති නිසා, malware ලැබීමේ _____ ඉහළය.', options: [] },
+            { id: 'Q010', type: 'mcq', answer: 'A', text_en: 'Which security measure involves activating software to protect your device?', text_si: 'ඔබගේ උපාංගය ආරක්ෂා කිරීමට මෘදුකාංග සක්‍රිය කිරීම සම්බන්ධ ආරක්ෂක පියවර කුමක්ද?', options: [{ id: 'A', en: 'Installing Antivirus software', si: 'ප්‍රතිවයිරස මෘදුකාංග ස්ථාපනය කිරීම' }, { id: 'B', en: 'Sharing unauthorized files', si: 'අනවසර ගොනු බෙදා හැරීම' }, { id: 'C', 'en': 'Using unsecured websites', si: 'ආරක්ෂිත නොවන වෙබ් අඩවි භාවිතා කිරීම' }, { id: 'D', 'en': 'Ignoring updates', si: 'යාවත්කාලීන කිරීම් නොසලකා හැරීම' }] },
+            // Corrected Q011 text
+            { id: 'Q011', type: 'tf', answer: 'True', text_en: 'Installing authorized software (අවසර ලත් මෘදුකාංග) is a security guideline.', text_si: 'අවසර ලත් මෘදුකාංග ස්ථාපනය කිරීම ආරක්ෂක මාර්ගෝපදේශයකි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q012', type: 'fib', answer: 'scanning', text_en: 'The security guideline for downloaded files is _____ them before opening.', text_si: 'බාගත කළ ගොනු සඳහා වන ආරක්ෂක මාර්ගෝපදේශය වන්නේ විවෘත කිරීමට පෙර ඒවා _____ කිරීමයි.', options: [] },
+            { id: 'Q013', type: 'mcq', answer: 'B', text_en: 'Users should only access which type of websites?', text_si: 'පරිශීලකයින් ප්‍රවේශ විය යුත්තේ කුමන වර්ගයේ වෙබ් අඩවි වලට පමණක්ද?', options: [{ id: 'A', en: 'Unsecured', si: 'ආරක්ෂිත නොවන' }, { id: 'B', en: 'Secured (wdrlaIs; fjí wvú)', si: 'ආරක්ෂිත (wdrlaIs; fjí wvú)' }, { id: 'C', 'en': 'Any popular website', si: 'ඕනෑම ජනප්‍රිය වෙබ් අඩවියක්' }, { id: 'D', 'en': 'Video content sites', si: 'වීඩියෝ අන්තර්ගත අඩවි' }] },
+            // Q014 clarified text
+            { id: 'Q014', type: 'puzzle', answer: 'JPEG', text_en: 'What is the raster file format given as an example in the note?', text_si: 'සටහනේ උදාහරණයක් ලෙස ලබා දී ඇති raster ගොනු ආකෘතිය කුමක්ද?', options: [] },
+            { id: 'Q015', type: 'tf', answer: 'True', text_en: 'Scanning external storage devices before use is highly recommended.', text_si: 'භාවිතයට පෙර බාහිර ගබඩා උපාංග පරිලෝකනය කිරීම ඉතා නිර්දේශිතය.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q016', type: 'mcq', answer: 'B', text_en: 'Which is NOT an application area of Multimedia?', text_si: 'බහුමාධ්‍ය යෙදෙන ක්ෂේත්‍රයක් නොවන එකක් කුමක්ද?', options: [{ id: 'A', en: 'Education', si: 'අධ්‍යාපනය' }, { id: 'B', en: 'Nuclear Fusion', si: 'න්‍යෂ්ටික විලයනය' }, { id: 'C', en: 'Business', si: 'ව්‍යාපාර' }, { id: 'D', en: 'Entertainment', si: 'විනෝදාස්වාදය' }] },
+            { id: 'Q017', type: 'fib', answer: 'vector', text_en: 'Digital graphics are divided into raster and _____.', text_si: 'අංකිත ග්‍රාපික raster සහ _____ ලෙස බෙදා ඇත.', options: [] },
+            { id: 'Q018', type: 'puzzle', answer: 'Antivirus', text_en: 'What software protects your device against malware?', text_si: 'ඔබගේ උපාංගය malware වලින් ආරක්ෂා කරන මෘදුකාංගය කුමක්ද?', options: [] },
+            { id: 'Q019', type: 'tf', answer: 'False', text_en: 'The Sinhala word අන්තර්ජාලය" means "graphic design."', text_si: 'අන්තර්ජාලය" යන සිංහල වචනයේ තේරුම "ග්‍රාපික නිර්මාණකරණය" යන්නයි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q020', type: 'mcq', answer: 'A', text_en: 'Which is a component of Multimedia?', text_si: 'බහුමාධ්‍යයේ අංගයක් වන්නේ කුමක්ද?', options: [{ id: 'A', en: 'Visuals', si: 'දෘශ්‍ය' }, { id: 'B', en: 'Code Compiler', si: 'කේත සම්පාදකය' }, { id: 'C', 'en': 'Database Query', si: 'දත්ත සමුදා විමසුම' }, { id: 'D', 'en': 'Router', si: 'රවුටරය' }] },
+            { id: 'Q021', type: 'fib', answer: 'guideline', text_en: 'Access into secured websites only (wdrlaIs; fjí wvú) is a _____.', text_si: 'ආරක්ෂිත වෙබ් අඩවි වලට පමණක් ප්‍රවේශ වීම යනු _____ මාර්ගෝපදේශයකි.', options: [] },
+            { id: 'Q022', type: 'tf', answer: 'True', text_en: 'The purpose of multimedia is to enhance communication and engagement.', text_si: 'බහුමාධ්‍යයේ අරමුණ සන්නිවේදනය සහ නියැලීම වැඩි දියුණු කිරීමයි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q023', type: 'puzzle', answer: 'pixel-based', text_en: 'Raster graphics are _____ (two words).', text_si: 'Raster ග්‍රාපික _____ (වචන දෙකක්) වේ.', options: [] },
+            { id: 'Q024', type: 'fib', answer: 'Illustrator', text_en: 'The tool used for creating vector graphics is typically _____.', text_si: 'වෙක්ටර් ග්‍රැෆික්ස් නිර්මාණය සඳහා සාමාන්‍යයෙන් භාවිතා කරන මෙවලම _____.', options: [] },
+            { id: 'Q025', type: 'mcq', answer: 'B', text_en: 'The Sinhala term "wjodku" (අවදානම) refers to which English term in the note?', text_si: '"wjodku" (අවදානම) යන සිංහල පදය සටහනේ කුමන ඉංග්‍රීසි පදයට යොමු කරයිද?', options: [{ id: 'A', en: 'Vector graphics', si: 'වෙක්ටර් ග්‍රැෆික්ස්' }, { id: 'B', en: 'Malware', si: 'Malware' }, { id: 'C', 'en': 'Education', si: 'අධ්‍යාපනය' }, { id: 'D', 'en': 'Text', si: 'පෙළ' }] },
+            
+            // --- Fill in the Blank Variations (Q026-Q050) ---
+            { id: 'Q026', type: 'fib', answer: 'raster', text_en: 'JPEG is an example of a _____ graphic.', text_si: 'JPEG යනු _____ ග්‍රාපික ආකෘතියකට උදාහරණයකි.', options: [] },
+            { id: 'Q027', type: 'fib', answer: 'pixel', text_en: 'Raster graphics are _____ based.', text_si: 'Raster ග්‍රාපික _____ පාදක වේ.', options: [] },
+            { id: 'Q028', type: 'fib', answer: 'path', text_en: 'Vector graphics are _____ based.', text_si: 'වෙක්ටර් ග්‍රැෆික්ස් _____ පාදක වේ.', options: [] },
+            { id: 'Q029', type: 'fib', answer: 'communication', text_en: 'Multimedia enhances engagement and _____.', text_si: 'බහුමාධ්‍ය මගින් නියැලීම සහ _____ වැඩි දියුණු කරයි.', options: [] },
+            { id: 'Q030', type: 'fib', answer: 'visuals', text_en: 'Multimedia integrates text, audio, _____, and video.', text_si: 'බහුමාධ්‍ය පෙළ, ශ්‍රව්‍ය, _____, සහ වීඩියෝ ඒකාබද්ධ කරයි.', options: [] },
+            { id: 'Q031', type: 'fib', answer: 'education', text_en: 'Multimedia is used in entertainment, business, and _____.', text_si: 'බහුමාධ්‍ය විනෝදාස්වාදය, ව්‍යාපාර සහ _____ සඳහා භාවිතා වේ.', options: [] },
+            { id: 'Q032', type: 'fib', answer: 'malware', text_en: 'The high risk is getting _____ on a device.', text_si: 'ඉහළ අවදානම වන්නේ උපාංගයකට _____ ලැබීමයි.', options: [] },
+            { id: 'Q033', type: 'fib', answer: 'antivirus', text_en: 'The software used to protect against viruses is _____.', text_si: 'වයිරස වලින් ආරක්ෂා වීමට භාවිතා කරන මෘදුකාංගය _____.', options: [] },
+            // Corrected Q034 answer and text
+            { id: 'Q034', type: 'fib', answer: 'authorized', text_en: 'Only _____ software (අවසර ලත් මෘදුකාංග) should be installed.', text_si: 'ස්ථාපනය කළ යුත්තේ අවසර ලත් _____ මෘදුකාංග පමණි.', options: [] },
+            { id: 'Q035', type: 'fib', answer: 'external storage', text_en: 'Scanning is required when using _____ devices.', text_si: '_____ උපාංග භාවිතා කරන විට පරිලෝකනය කිරීම අවශ්‍ය වේ.', options: [] },
+            { id: 'Q036', type: 'fib', answer: 'opening', text_en: 'Scan downloaded files before _____.', text_si: 'බාගත කළ ගොනු _____ ට පෙර පරිලෝකනය කරන්න.', options: [] },
+            { id: 'Q037', type: 'fib', answer: 'secured', text_en: 'Access only _____ websites.', text_si: '_____ වෙබ් අඩවි වලට පමණක් ප්‍රවේශ වන්න.', options: [] },
+            { id: 'Q038', type: 'fib', answer: 'path-based', text_en: 'Vector graphics are (two words) _____.', text_si: 'වෙක්ටර් ග්‍රැෆික්ස් (වචන දෙකක්) _____ වේ.', options: [] },
+            { id: 'Q039', type: 'fib', answer: 'pixel-based', text_en: 'Raster graphics are (two words) _____.', text_si: 'Raster ග්‍රාපික (වචන දෙකක්) _____ වේ.', options: [] },
+            { id: 'Q040', type: 'fib', answer: 'text', text_en: 'The basic components of multimedia start with _____.', text_si: 'බහුමාධ්‍යයේ මූලික අංග ආරම්භ වන්නේ _____ යන්නෙනි.', options: [] },
+            { id: 'Q041', type: 'fib', answer: 'web design', text_en: 'Graphics are applied in advertising and _____ (two words).', text_si: 'ග්‍රාපික ප්‍රචාරණය සහ _____ සඳහා යොදනු ලැබේ.', options: [] },
+            { id: 'Q042', type: 'fib', answer: 'digital graphics', text_en: 'Visual content created using computers is called _____.', text_si: 'පරිගණක භාවිතයෙන් නිර්මාණය කරන ලද දෘෂ්‍ය අන්තර්ගතය හඳුන්වන්නේ _____ ලෙසයි.', options: [] },
+            { id: 'Q043', type: 'fib', answer: 'scanning', text_en: 'The action of inspecting files for threats is _____.', text_si: 'තර්ජන සඳහා ගොනු පරීක්ෂා කිරීමේ ක්‍රියාව _____.', options: [] },
+            { id: 'Q044', type: 'fib', answer: 'information', text_en: 'Multimedia is used to convey _____.', text_si: 'බහුමාධ්‍ය භාවිතා කරන්නේ _____ ප්‍රකාශ කිරීමටය.', options: [] },
+            { id: 'Q045', type: 'fib', answer: 'business', text_en: 'Multimedia is used in _____, education, and entertainment.', text_si: 'බහුමාධ්‍ය _____, අධ්‍යාපනය, සහ විනෝදාස්වාදය සඳහා භාවිතා වේ.', options: [] },
+            // Q046 clarified text
+            { id: 'Q046', type: 'fib', answer: 'JPEG', text_en: 'The raster example given in the note is _____.', text_si: 'සටහනේ දක්වා ඇති raster උදාහරණය _____.', options: [] },
+            { id: 'Q047', type: 'fib', answer: 'SVG', text_en: 'The vector example given in the note is _____.', text_si: 'සටහනේ දක්වා ඇති vector උදාහරණය _____.', options: [] },
+            { id: 'Q048', type: 'fib', answer: 'Photoshop', text_en: 'A tool for creating graphics is _____.', text_si: 'ග්‍රාපික නිර්මාණය කිරීමේ මෙවලමක් _____.', options: [] },
+            { id: 'Q049', type: 'fib', answer: 'wdrlaIs; fjí wvú', text_en: 'The Sinhala term for secured websites is _____.', text_si: 'ආරක්ෂිත වෙබ් අඩවි සඳහා වන සිංහල පදය _____.', options: [] },
+            { id: 'Q050', type: 'fib', answer: 'ndysr .nvd Wmdx.', text_en: 'The Sinhala term for external storage devices is _____.', text_si: 'බාහිර ගබඩා උපාංග සඳහා වන සිංහල පදය _____.', options: [] },
+
+            // --- Puzzle/Short Answer Variations (Q051-Q075) ---
+            { id: 'Q051', type: 'puzzle', answer: 'audio', text_en: 'A non-visual component of multimedia.', text_si: 'බහුමාධ්‍යයේ දෘශ්‍ය නොවන සංරචකයක්.', options: [] },
+            { id: 'Q052', type: 'puzzle', answer: 'video', text_en: 'The component that includes moving images.', text_si: 'චලනය වන රූප ඇතුළත් වන සංරචකය.', options: [] },
+            { id: 'Q053', type: 'puzzle', answer: 'illustrator', text_en: 'Adobe software typically used for vector graphics.', text_si: 'සාමාන්‍යයෙන් වෙක්ටර් ග්‍රැෆික්ස් සඳහා භාවිතා කරන Adobe මෘදුකාංගය.', options: [] },
+            { id: 'Q054', type: 'puzzle', answer: 'internet', text_en: 'Every device is connected to the _____.', text_si: 'සෑම උපාංගයක්ම සම්බන්ධ කර ඇත්තේ _____ ටය.', options: [] },
+            // Corrected Q055 answer and text
+            { id: 'Q055', type: 'puzzle', answer: 'අවසර ලත්', text_en: 'The English term "authorized" is Sinhala is (kS;Hdkql+, or) _____.', text_si: '"authorized" යන්නට සිංහලෙන් භාවිත වන පැහැදිලි වචනය කුමක්ද?', options: [] },
+            { id: 'Q056', type: 'puzzle', answer: 'malware', text_en: 'Harmful software that poses a risk.', text_si: 'අවදානමක් ඇති කරන හානිකර මෘදුකාංග.', options: [] },
+            { id: 'Q057', type: 'puzzle', answer: 'communication', text_en: 'Multimedia is used to enhance _____ and engagement.', text_si: 'බහුමාධ්‍ය භාවිතා කරන්නේ _____ සහ නියැලීම වැඩි දියුණු කිරීමටයි.', options: [] },
+            { id: 'Q058', type: 'puzzle', answer: 'advertising', text_en: 'Graphics are used in web design and _____.', text_si: 'ග්‍රාපික වෙබ් නිර්මාණකරණය සහ _____ සඳහා භාවිතා වේ.', options: [] },
+            { id: 'Q059', type: 'puzzle', answer: 'computers', text_en: 'Digital graphics are created using _____.', text_si: 'අංකිත ග්‍රාපික නිර්මාණය කරන්නේ _____ භාවිතා කිරීමෙනි.', options: [] },
+            { id: 'Q060', type: 'puzzle', answer: 'guidelines', text_en: 'What is provided to help users be safe (e.g., security ____)?', text_si: 'පරිශීලකයින් ආරක්ෂිතව සිටීමට උපකාර කිරීම සඳහා සපයනු ලබන දේ (උදා: ආරක්ෂක ____)?', options: [] },
+            { id: 'Q061', type: 'puzzle', answer: 'raster', text_en: 'The type of graphic that scales poorly.', text_si: 'Poorly scale වන ග්‍රාපික වර්ගය.', options: [] },
+            { id: 'Q062', type: 'puzzle', answer: 'vector', text_en: 'The type of graphic based on mathematical definitions.', text_si: 'ගණිතමය නිර්වචන මත පදනම් වූ ග්‍රාපික වර්ගය.', options: [] },
+            { id: 'Q063', type: 'puzzle', answer: 'JPEG', text_en: 'Raster graphic file extension example.', text_si: 'Raster ග්‍රාපික ගොනු දිගු උදාහරණය.', options: [] },
+            { id: 'Q064', type: 'puzzle', answer: 'SVG', text_en: 'Vector graphic file extension example.', text_si: 'Vector ග්‍රාපික ගොනු දිගු උදාහරණය.', options: [] },
+            { id: 'Q065', type: 'puzzle', answer: 'photoshop', text_en: 'Adobe software primarily used for raster editing.', text_si: 'ප්‍රාථමිකව raster සංස්කරණය සඳහා භාවිතා කරන Adobe මෘදුකාංගය.', options: [] },
+            { id: 'Q066', type: 'puzzle', answer: 'scanning', text_en: 'The action needed before using external storage.', text_si: 'බාහිර ගබඩා භාවිතා කිරීමට පෙර අවශ්‍ය ක්‍රියාව.', options: [] },
+            { id: 'Q067', type: 'puzzle', answer: 'text', text_en: 'The most basic element of multimedia.', text_si: 'බහුමාධ්‍යයේ වඩාත්ම මූලික අංගය.', options: [] },
+            { id: 'Q068', type: 'puzzle', answer: 'wdrlaIs; fjí wvú', text_en: 'Only access these (Sinhala term).', text_si: 'මෙම වෙබ් අඩවි වලට පමණක් ප්‍රවේශ වන්න (සිංහල පදය).', options: [] },
+            { id: 'Q069', type: 'puzzle', answer: 'image', text_en: 'Another common term for raster graphic.', text_si: 'Raster ග්‍රාපික සඳහා තවත් පොදු යෙදුමක්.', options: [] },
+            { id: 'Q070', type: 'puzzle', answer: 'computer', text_en: 'A digital graphic is a visual content created using a _____.', text_si: 'අංකිත ග්‍රාපිකයක් යනු _____ භාවිතයෙන් නිර්මාණය කරන ලද දෘශ්‍ය අන්තර්ගතයකි.', options: [] },
+            { id: 'Q071', type: 'puzzle', answer: 'risk', text_en: 'The English word for "wjodku".', text_si: '"wjodku" සඳහා ඉංග්‍රීසි වචනය.', options: [] },
+            { id: 'Q072', type: 'puzzle', answer: 'security', text_en: 'The goal of the guidelines is to ensure user _____.', text_si: 'මාර්ගෝපදේශවල අරමුණ පරිශීලක _____ සහතික කිරීමයි.', options: [] },
+            { id: 'Q073', type: 'puzzle', answer: 'scanning', text_en: 'What should be done to downloaded files before opening?', text_si: 'විවෘත කිරීමට පෙර බාගත කළ ගොනු වලට කළ යුත්තේ කුමක්ද?', options: [] },
+            { id: 'Q074', type: 'puzzle', answer: 'Antivirus', text_en: 'What software must be activated?', text_si: 'සක්‍රිය කළ යුතු මෘදුකාංගය කුමක්ද?', options: [] },
+            { id: 'Q075', type: 'puzzle', answer: 'information', text_en: 'Multimedia is used to convey _____.', text_si: 'බහුමාධ්‍ය භාවිතා කරන්නේ _____ ප්‍රකාශ කිරීමටය.', options: [] },
+
+            // --- Additional MCQ/T/F Variations (Q076-Q100) ---
+            { id: 'Q076', type: 'tf', answer: 'True', text_en: 'Vector graphics are resolution independent.', text_si: 'වෙක්ටර් ග්‍රැෆික්ස් resolution වලින් ස්වාධීන වේ.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q077', type: 'mcq', answer: 'D', text_en: 'Which application uses multimedia?', text_si: 'බහුමාධ්‍ය භාවිතා කරන යෙදුම කුමක්ද?', options: [{ id: 'A', en: 'E-learning', si: 'විද්‍යුත් ඉගෙනීම' }, { id: 'B', en: 'Video Games', si: 'වීඩියෝ ක්‍රීඩා' }, { id: 'C', 'en': 'Presentations', si: 'ඉදිරිපත් කිරීම්' }, { id: 'D', 'en': 'All of the above', si: 'ඉහත සියල්ල' }] },
+            { id: 'Q078', type: 'tf', answer: 'False', text_en: 'You should install unauthorized software if it is free.', text_si: 'නොමිලේ නම් ඔබට අනවසර මෘදුකාංග ස්ථාපනය කළ හැකිය.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q079', type: 'mcq', answer: 'A', text_en: 'Which element is NOT part of multimedia definition in the note?', text_si: 'සටහනේ ඇති බහුමාධ්‍ය අර්ථ දැක්වීමේ කොටසක් නොවන අංගය කුමක්ද?', options: [{ id: 'A', en: 'Smell', si: 'සුවඳ' }, { id: 'B', en: 'Audio', si: 'ශ්‍රව්‍ය' }, { id: 'C', 'en': 'Video', si: 'වීඩියෝ' }, { id: 'D', 'en': 'Text', si: 'පෙළ' }] },
+            { id: 'Q080', type: 'tf', answer: 'True', text_en: 'Raster graphics lose quality when scaled up significantly.', text_si: 'Raster ග්‍රාපික සැලකිය යුතු ලෙස විශාලනය කරන විට ගුණාත්මකභාවය නැති වේ.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q081', type: 'mcq', answer: 'B', text_en: 'Which is an example of Raster software?', text_si: 'Raster මෘදුකාංගයකට උදාහරණයක් කුමක්ද?', options: [{ id: 'A', en: 'Illustrator', si: 'Illustrator' }, { id: 'B', en: 'Photoshop', si: 'Photoshop' }, { id: 'C', 'en': 'Corel Draw', si: 'Corel Draw' }, { id: 'D', 'en': 'Inkscape', si: 'Inkscape' }] },
+            { id: 'Q082', type: 'tf', answer: 'False', text_en: 'Scanning external storage devices is only necessary if they come from a stranger.', text_si: 'බාහිර ගබඩා උපාංග පරිලෝකනය කිරීම අවශ්‍ය වන්නේ ඒවා ආගන්තුකයෙකුගෙන් පැමිණියහොත් පමණි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q083', type: 'mcq', answer: 'A', text_en: 'Why is the risk of malware high?', text_si: 'Malware අවදානම ඉහළ වන්නේ ඇයි?', options: [{ id: 'A', en: 'Every device is connected to the internet.', si: 'සෑම උපාංගයක්ම අන්තර්ජාලයට සම්බන්ධ වී ඇත.' }, { id: 'B', en: 'Antivirus software is too expensive.', si: 'ප්‍රතිවයිරස මෘදුකාංග මිල අධිකය.' }, { id: 'C', 'en': 'Websites are always secured.', si: 'වෙබ් අඩවි සෑම විටම ආරක්ෂිතයි.' }, { id: 'D', 'en': 'Users don\'t download files.', si: 'පරිශීලකයින් ගොනු බාගත නොකරයි.' }] },
+            { id: 'Q084', type: 'tf', answer: 'True', text_en: 'The purpose of guidelines is to help users be safe.', text_si: 'මාර්ගෝපදේශවල අරමුණ පරිශීලකයින් ආරක්ෂිතව තබා ගැනීමට උපකාර කිරීමයි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q085', type: 'mcq', answer: 'C', text_en: 'Which file must be scanned before opening?', text_si: 'විවෘත කිරීමට පෙර පරිලෝකනය කළ යුතු ගොනුව කුමක්ද?', options: [{ id: 'A', en: 'A text file created now.', si: 'දැන් සාදන ලද පෙළ ගොනුවක්.' }, { id: 'B', en: 'A system file.', si: 'පද්ධති ගොනුවක්.' }, { id: 'C', 'en': 'A downloaded file.', si: 'බාගත කළ ගොනුවක්.' }, { id: 'D', 'en': 'An image from the desktop.', si: 'ඩෙස්ක්ටොප් එකේ රූපයක්.' }] },
+            { id: 'Q086', type: 'tf', answer: 'True', text_en: 'The note emphasizes that the internet is a common tool.', text_si: 'සටහන අවධාරණය කරන්නේ අන්තර්ජාලය පොදු මෙවලමක් බවයි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q087', type: 'mcq', answer: 'A', text_en: 'What software is used to make web design graphics?', text_si: 'වෙබ් නිර්මාණ ග්‍රාපික සෑදීමට භාවිතා කරන මෘදුකාංගය කුමක්ද?', options: [{ id: 'A', en: 'Photoshop', si: 'Photoshop' }, { id: 'B', en: 'MS Word', si: 'MS Word' }, { id: 'C', 'en': 'Excel', si: 'Excel' }, { id: 'D', 'en': 'Notepad', si: 'Notepad' }] },
+            { id: 'Q088', type: 'tf', answer: 'False', text_en: 'You only need to install antivirus software if you suspect a virus.', text_si: 'වයිරසයක් ඇතැයි ඔබ සැක කරන්නේ නම් පමණක් ප්‍රතිවයිරස මෘදුකාංග ස්ථාපනය කළ යුතුය.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q089', type: 'mcq', answer: 'D', text_en: 'Which term is used for path-based content?', text_si: 'මාර්ග පාදක අන්තර්ගතය සඳහා භාවිතා කරන පදය කුමක්ද?', options: [{ id: 'A', en: 'Raster', si: 'රාස්ටර්' }, { id: 'B', en: 'Pixel', si: 'පික්සල්' }, { id: 'C', 'en': 'Bitmap', si: 'බිට්මැප්' }, { id: 'D', en: 'Vector', si: 'වෙක්ටර්' }] },
+            { id: 'Q090', type: 'tf', answer: 'True', text_en: 'Digital graphics are visual content.', text_si: 'අංකිත ග්‍රාපික යනු දෘශ්‍ය අන්තර්ගතයකි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q091', type: 'mcq', answer: 'B', text_en: 'What is the risk (wjodku) related to?', text_si: 'අවදානම (wjodku) සම්බන්ධ වන්නේ කුමකටද?', options: [{ id: 'A', en: 'Slow internet', si: 'අන්තර්ජාලය මන්දගාමී වීම' }, { id: 'B', en: 'Harmful software', si: 'හානිකර මෘදුකාංග' }, { id: 'C', 'en': 'Authorized software (අවසර ලත් මෘදුකාංග)', si: 'අවසර ලත් මෘදුකාංග' }, { id: 'D', 'en': 'New computer', si: 'නව පරිගණකය' }] },
+            { id: 'Q092', type: 'tf', answer: 'False', text_en: 'Unsecured websites are safe to access.', text_si: 'ආරක්ෂිත නොවන වෙබ් අඩවි වලට ප්‍රවේශ වීම ආරක්ෂිතයි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q093', type: 'mcq', answer: 'C', text_en: 'In which sector is multimedia used?', text_si: 'බහුමාධ්‍ය භාවිතා කරන්නේ කුමන අංශයේද?', options: [{ id: 'A', en: 'Entertainment', si: 'විනෝදාස්වාදය' }, { id: 'B', en: 'Education', si: 'අධ්‍යාපනය' }, { id: 'C', 'en': 'Both A and B', si: 'A සහ B දෙකම' }, { id: 'D', 'en': 'None of the above', si: 'ඉහත කිසිවක් නොවේ' }] },
+            { id: 'Q094', type: 'tf', answer: 'True', text_en: 'The security guideline includes activating antivirus software.', text_si: 'ආරක්ෂක මාර්ගෝපදේශයට ප්‍රතිවයිරස මෘදුකාංග සක්‍රිය කිරීම ඇතුළත් වේ.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q095', type: 'mcq', answer: 'A', text_en: 'Which software is best for editing photos?', text_si: 'ඡායාරූප සංස්කරණය සඳහා හොඳම මෘදුකාංගය කුමක්ද?', options: [{ id: 'A', en: 'Photoshop', si: 'Photoshop' }, { id: 'B', en: 'Illustrator', si: 'Illustrator' }, { id: 'C', 'en': 'MS Paint', si: 'MS Paint' }, { id: 'D', 'en': 'Word', si: 'Word' }] },
+            { id: 'Q096', type: 'tf', answer: 'False', text_en: 'You do not need to scan external storage if you have antivirus installed.', text_si: 'ප්‍රතිවයිරස ස්ථාපනය කර ඇත්නම් බාහිර ගබඩා පරිලෝකනය කිරීමට අවශ්‍ය නැත.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q097', type: 'mcq', answer: 'D', text_en: 'What is the full range of elements integrated in Multimedia?', text_si: 'බහුමාධ්‍යයේ ඒකාබද්ධ වූ මූලද්‍රව්‍යවල සම්පූර්ණ පරාසය කුමක්ද?', options: [{ id: 'A', en: 'Text, Audio, Video', si: 'පෙළ, ශ්‍රව්‍ය, වීඩියෝ' }, { id: 'B', en: 'Images, Text, Video', si: 'රූප, පෙළ, වීඩියෝ' }, { id: 'C', 'en': 'Audio, Video, Visuals', si: 'ශ්‍රව්‍ය, වීඩියෝ, දෘශ්‍ය' }, { id: 'D', 'en': 'Text, Audio, Visuals, Video', si: 'පෙළ, ශ්‍රව්‍ය, දෘශ්‍ය, වීඩියෝ' }] },
+            { id: 'Q098', type: 'tf', answer: 'True', text_en: 'Digital graphics are also used for advertising.', text_si: 'අංකිත ග්‍රාපික ප්‍රචාරණය සඳහා ද භාවිතා වේ.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] },
+            { id: 'Q099', type: 'mcq', answer: 'A', text_en: 'Which is a path-based file?', text_si: 'කුමන ගොනුවක්ද මාර්ග-පාදක වන්නේ?', options: [{ id: 'A', en: 'SVG', si: 'SVG' }, { id: 'B', en: 'JPEG', si: 'JPEG' }, { id: 'C', 'en': 'BMP', si: 'BMP' }, { id: 'D', 'en': 'PNG', si: 'PNG' }] },
+            { id: 'Q100', type: 'tf', answer: 'False', text_en: 'Accessing unsecured websites is part of the security guidelines.', text_si: 'ආරක්ෂිත නොවන වෙබ් අඩවි වලට ප්‍රවේශ වීම ආරක්ෂක මාර්ගෝපදේශවල කොටසකි.', options: [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] }
+        ];
+
+        // --- 2. CORE QUIZ LOGIC AND BILINGUAL RENDERING ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const elements = {
+                body: document.body,
+                container: document.getElementById('questionsContainer'),
+                form: document.getElementById('quizForm'),
+                scoreDisplay: document.getElementById('scoreDisplay'),
+                nameInput: document.getElementById('studentName'),
+                toggleBtn: document.getElementById('langToggle'),
+                themeBtn: document.getElementById('themeToggle'),
+                quizTitle: document.getElementById('quizTitle'),
+                instruction: document.getElementById('instructionText'),
+                progress: document.getElementById('progressIndicator'),
+                prevBtn: document.getElementById('prevBtn'),
+                nextBtn: document.getElementById('nextBtn'),
+                actionBtnContainer: document.getElementById('actionBtnContainer'),
+                resetBtn: document.getElementById('resetBtn'),
+                nameLabel: document.getElementById('nameLabel'),
+            };
+            
+            let currentLang = 'en';
+            let currentQuestionIndex = 0;
+            let currentTheme = 'default';
+            const totalQuestions = quizData.length;
+
+            // Text translations for static elements
+            const translations = {
+                title: { en: 'A/L GIT Multimedia and Graphics Quiz', si: 'A/L GIT: බහුමාධ්‍ය සහ ග්‍රැෆික්ස් ප්‍රශ්නාවලිය' },
+                instruction: { en: `Answer all ${totalQuestions} questions below based on your study note.`, si: `පහත ප්‍රශ්න ${totalQuestions}ටම පිළිතුරු සපයන්න.` },
+                nameLabel: { en: 'Student Name:', si: 'ඔබේ නම:' },
+                submitBtn: { en: 'Submit & Get Score', si: 'පිළිතුරු යොමු කර ලකුණු ලබා ගන්න' },
+                resetBtn: { en: 'Reset Quiz', si: 'ප්‍රශ්නාවලිය නැවත සකසන්න' },
+                prevBtn: { en: 'Previous', si: 'පෙර' },
+                nextBtn: { en: 'Next', si: 'ඊළඟ' },
+                toggleBtn: { en: 'සිංහලට මාරු කරන්න', si: 'Switch to English' },
+                namePlaceholder: { en: 'Enter your full name', si: 'ඔබගේ නම ඇතුළත් කරන්න' },
+                downloadBtn: {en: 'Download Score File', si: 'ලකුණු ගොනුව බාගත කරන්න'},
+                themeBtn: {en: '🎨 Theme', si: '🎨 තේමාව'},
+            };
+
+            // --- Stepper and Navigation Functions ---
+            function showQuestion(index) {
+                if (index < 0 || index >= totalQuestions) return;
+
+                currentQuestionIndex = index;
+                renderQuestion(currentQuestionIndex);
+                updateNavigationButtons();
+                updateProgressIndicator();
+            }
+            
+            function nextQuestion() {
+                saveAnswer(currentQuestionIndex);
+                showQuestion(currentQuestionIndex + 1);
+            }
+            
+            function prevQuestion() {
+                saveAnswer(currentQuestionIndex);
+                showQuestion(currentQuestionIndex - 1);
+            }
+
+            // --- Answer Management ---
+            function saveAnswer(index) {
+                const question = quizData[index];
+                const qBlock = document.querySelector(`.question-block[data-question-id="${question.id}"]`);
+                if (!qBlock) return;
+
+                let selectedValue = '';
+
+                if (question.type === 'mcq' || question.type === 'tf') {
+                    const selectedInput = qBlock.querySelector(`input[name="question-${question.id}"]:checked`);
+                    if (selectedInput) {
+                        selectedValue = selectedInput.value;
+                    }
+                } else if (question.type === 'fib' || question.type === 'puzzle') {
+                    const textInput = qBlock.querySelector('input[type="text"]');
+                    if (textInput) {
+                        selectedValue = textInput.value.trim();
+                    }
+                }
+                
+                // Store answer in a custom attribute on the question block element
+                qBlock.setAttribute('data-selected', selectedValue);
+            }
+            
+            function loadAnswer(qBlock, question) {
+                const storedAnswer = qBlock.getAttribute('data-selected');
+                if (storedAnswer) {
+                    if (question.type === 'mcq' || question.type === 'tf') {
+                        // Check radio button
+                        const input = qBlock.querySelector(`input[value="${storedAnswer}"]`);
+                        if (input) input.checked = true;
+                    } else if (question.type === 'fib' || question.type === 'puzzle') {
+                        // Fill text input
+                        const textInput = qBlock.querySelector('input[type="text"]');
+                        if (textInput) textInput.value = storedAnswer;
+                    }
+                }
+            }
+
+            // --- Rendering Functions ---
+            function renderAllQuestionsStructure() {
+                elements.container.innerHTML = '';
+
+                quizData.forEach(q => {
+                    const block = document.createElement('div');
+                    block.className = 'question-block';
+                    block.setAttribute('data-question-id', q.id);
+                    block.style.display = 'none'; 
+                    elements.container.appendChild(block);
+                });
+            }
+
+            function renderQuestion(index) {
+                const question = quizData[index];
+                const block = document.querySelector(`.question-block[data-question-id="${question.id}"]`);
+                if (!block) return;
+                
+                // --- 1. Animation Setup (Zoom from Center) ---
+                block.style.animation = 'none'; 
+                void block.offsetWidth; 
+                block.style.animation = 'zoomInCenter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                
+                // Hide all and show only the current one
+                document.querySelectorAll('.question-block').forEach(b => { b.style.display = 'none'; });
+                block.style.display = 'block';
+
+                // --- 2. Content Rendering/Updating ---
+                const lang = currentLang;
+                if (block.getAttribute('data-lang') !== lang || block.innerHTML === '') {
+                    block.innerHTML = ''; 
+
+                    const qText = document.createElement('p');
+                    qText.className = 'question-text';
+                    qText.innerHTML = `<strong>${index + 1}.</strong> ${question[`text_${lang}`]} (${question.type.toUpperCase()})`;
+                    block.appendChild(qText);
+                    
+                    if (question.type === 'mcq' || question.type === 'tf') {
+                        const options = question.type === 'tf' ? 
+                            [{ id: 'True', en: 'True', si: 'සත්‍ය' }, { id: 'False', en: 'False', si: 'අසත්‍ය' }] : 
+                            question.options;
+
+                        options.forEach(option => {
+                            const label = document.createElement('label');
+                            label.className = 'option-label';
+
+                            const input = document.createElement('input');
+                            input.type = 'radio';
+                            input.name = `question-${question.id}`;
+                            input.value = option.id;
+                            
+                            label.appendChild(input);
+                            label.appendChild(document.createTextNode(option[lang]));
+                            block.appendChild(label);
+                        });
+                    } else if (question.type === 'fib' || question.type === 'puzzle') {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.className = 'fib-input';
+                        input.name = `question-${question.id}`;
+                        input.placeholder = (lang === 'en' ? 'Type your answer here...' : 'ඔබේ පිළිතුර මෙහි ටයිප් කරන්න...');
+                        block.appendChild(input);
+                    }
+                    
+                    block.setAttribute('data-lang', lang);
+                }
+
+                loadAnswer(block, question);
+            }
+            
+            function updateProgressIndicator() {
+                elements.progress.textContent = `Question ${currentQuestionIndex + 1} of ${totalQuestions}`;
+            }
+
+            function updateNavigationButtons() {
+                elements.prevBtn.disabled = currentQuestionIndex === 0;
+
+                elements.actionBtnContainer.innerHTML = '';
+                if (currentQuestionIndex === totalQuestions - 1) {
+                    const submitBtn = document.createElement('button');
+                    submitBtn.type = 'button';
+                    submitBtn.id = 'finalSubmitBtn';
+                    submitBtn.className = 'submit-btn';
+                    submitBtn.textContent = translations.submitBtn[currentLang];
+                    submitBtn.addEventListener('click', handleSubmit);
+                    elements.actionBtnContainer.appendChild(submitBtn);
+                } else {
+                    elements.actionBtnContainer.appendChild(elements.nextBtn);
+                }
+            }
+
+            // --- Theme Toggle Handler ---
+            function handleThemeToggle() {
+                const newTheme = elements.body.classList.contains('alt-theme') ? 'default' : 'alt-theme';
+                currentTheme = newTheme;
+                
+                if (newTheme === 'alt-theme') {
+                    elements.body.classList.add('alt-theme');
+                    elements.body.classList.remove('default-theme');
+                    elements.themeBtn.setAttribute('data-theme', 'alt');
+                } else {
+                    elements.body.classList.remove('alt-theme');
+                    elements.body.classList.add('default-theme');
+                    elements.themeBtn.setAttribute('data-theme', 'default');
+                }
+            }
+
+
+            // --- Language Toggle Handler ---
+            function handleLangToggle() {
+                const newLang = elements.toggleBtn.getAttribute('data-lang') === 'en' ? 'si' : 'en';
+                currentLang = newLang;
+                updateStaticText(newLang);
+                
+                // Re-render the current question to update text content
+                renderQuestion(currentQuestionIndex); 
+            }
+
+            // --- Update Static Texts ---
+            function updateStaticText(lang) {
+                elements.quizTitle.textContent = translations.title[lang];
+                elements.instruction.textContent = translations.instruction[lang];
+                elements.nameLabel.textContent = translations.nameLabel[lang];
+                elements.nameInput.placeholder = translations.namePlaceholder[lang];
+                
+                elements.prevBtn.textContent = translations.prevBtn[lang];
+                elements.nextBtn.textContent = translations.nextBtn[lang];
+                elements.resetBtn.textContent = translations.resetBtn[lang];
+                
+                elements.toggleBtn.textContent = translations.toggleBtn[lang];
+                elements.toggleBtn.setAttribute('data-lang', lang);
+
+                elements.themeBtn.textContent = translations.themeBtn[lang];
+                
+                elements.scoreDisplay.style.display = 'none';
+                
+                const submitBtn = document.getElementById('finalSubmitBtn');
+                if (submitBtn) {
+                    submitBtn.textContent = translations.submitBtn[lang];
+                }
+                
+                const downloadBtn = document.getElementById('downloadScoreBtn');
+                if (downloadBtn) {
+                    downloadBtn.textContent = translations.downloadBtn[lang];
+                }
+            }
+
+            // --- Download Score File Feature ---
+            function downloadScore(studentName, score, totalQuestions) {
+                const isSinhala = currentLang === 'si';
+                const scorePercentage = (score / totalQuestions) * 100;
+
+                let fileContent = isSinhala 
+                    ? `A/L GIT : බහුමාධ්‍ය සහ ග්‍රැෆික්ස් ප්‍රශ්නාවලිය - ප්‍රතිඵල\n` 
+                    : `A/L GIT Tute 03: Multimedia and Graphics Quiz - Results\n`;
+                fileContent += `========================================================\n`;
+                fileContent += isSinhala 
+                    ? `ශිෂ්‍යයාගේ නම: ${studentName}\n` 
+                    : `Student Name: ${studentName}\n`;
+                fileContent += isSinhala
+                    ? `මුළු ලකුණු ගණන: ${score} / ${totalQuestions} (${scorePercentage.toFixed(1)}%)\n`
+                    : `Total Score: ${score} / ${totalQuestions} (${scorePercentage.toFixed(1)}%)\n`;
+                fileContent += `========================================================\n\n`;
+                
+                fileContent += isSinhala ? `පිළිතුරු ලැයිස්තුව:\n` : `Answer List:\n`;
+                
+                quizData.forEach((q, index) => {
+                    const qBlock = document.querySelector(`.question-block[data-question-id="${q.id}"]`);
+                    const userAnswer = (qBlock && qBlock.getAttribute('data-selected')) ? qBlock.getAttribute('data-selected') : (isSinhala ? 'පිළිතුරු දුන්නේ නැත' : 'No Answer');
+                    
+                    const questionText = q[`text_${currentLang}`];
+                    const questionNumber = index + 1;
+                    const status = (userAnswer.toLowerCase() === q.answer.toLowerCase()) 
+                        ? (isSinhala ? 'නිවැරදි' : 'CORRECT') 
+                        : (isSinhala ? 'වැරදි' : 'WRONG');
+
+                    fileContent += `Q${questionNumber}. ${questionText}\n`;
+                    fileContent += isSinhala 
+                        ? `\tඔබේ පිළිතුර: ${userAnswer}\n`
+                        : `\tYour Answer: ${userAnswer}\n`;
+                    fileContent += isSinhala 
+                        ? `\tනිවැරදි පිළිතුර: ${q.answer}\n`
+                        : `\tCorrect Answer: ${q.answer}\n`;
+                    fileContent += `\tStatus: ${status}\n\n`;
+                });
+
+                const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `${studentName.replace(/[^a-zA-Z0-9]/g, '_')}_GIT_Score.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+
+            // --- Auto-Score Logic (Submit Button) ---
+            function handleSubmit(e) {
+                e.preventDefault();
+
+                saveAnswer(currentQuestionIndex); 
+
+                const studentName = elements.nameInput.value.trim();
+                if (!studentName) {
+                    alert(currentLang === 'en' ? "Please enter your name to submit the quiz." : "ප්‍රශ්නාවලිය ඉදිරිපත් කිරීමට කරුණාකර ඔබේ නම ඇතුළත් කරන්න.");
+                    elements.nameInput.focus();
+                    return;
+                }
+
+                let score = 0;
+
+                quizData.forEach(q => {
+                    const qBlock = document.querySelector(`.question-block[data-question-id="${q.id}"]`);
+                    const userAnswer = (qBlock && qBlock.getAttribute('data-selected')) ? qBlock.getAttribute('data-selected').toLowerCase() : '';
+                    const correctAnswer = q.answer.toLowerCase();
+
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                });
+
+                // Display Score
+                const percentage = (totalQuestions > 0) ? (score / totalQuestions) * 100 : 0;
+                let resultMessage = currentLang === 'en' ? 
+                    `Thank you, <strong>${studentName}</strong>!` :
+                    `ස්තූතියි, <strong>${studentName}</strong>!`;
+                
+                const scoreLine = currentLang === 'en' ? 
+                    `Your total score is: <strong>${score} out of ${totalQuestions}</strong> (${percentage.toFixed(1)}%)` :
+                    `ඔබගේ මුළු ලකුණු ගණන: <strong>${totalQuestions}න් ${score}කි</strong> (${percentage.toFixed(1)}%)`;
+
+                resultMessage += `<br><br>${scoreLine}`;
+
+                // Add Download Button
+                const downloadBtnText = translations.downloadBtn[currentLang];
+                resultMessage += `<br><button id="downloadScoreBtn">${downloadBtnText}</button>`;
+
+
+                elements.scoreDisplay.innerHTML = resultMessage;
+                elements.scoreDisplay.style.display = 'block';
+
+                if (percentage >= 70) {
+                    elements.scoreDisplay.classList.add('correct');
+                } else {
+                    elements.scoreDisplay.classList.remove('correct');
+                }
+
+                // Attach download functionality
+                document.getElementById('downloadScoreBtn').addEventListener('click', () => {
+                    downloadScore(studentName, score, totalQuestions);
+                });
+
+                elements.scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            // --- Reset Logic (Reset Button) ---
+            function handleReset() {
+                elements.form.reset(); 
+                elements.nameInput.value = ''; 
+                elements.scoreDisplay.style.display = 'none';
+                elements.scoreDisplay.classList.remove('correct');
+                
+                // Clear stored selections on reset
+                document.querySelectorAll('.question-block').forEach(block => {
+                    block.removeAttribute('data-selected');
+                });
+                
+                currentQuestionIndex = 0;
+                showQuestion(currentQuestionIndex);
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+
+            // --- Event Listeners ---
+            elements.toggleBtn.addEventListener('click', handleLangToggle);
+            elements.themeBtn.addEventListener('click', handleThemeToggle);
+            elements.nextBtn.addEventListener('click', nextQuestion);
+            elements.prevBtn.addEventListener('click', prevQuestion);
+            elements.resetBtn.addEventListener('click', handleReset);
+
+
+            // --- Initialization ---
+            // Render the empty question containers once
+            renderAllQuestionsStructure();
+            // Update all static text based on initial language
+            updateStaticText(currentLang);
+            // Show the first question
+            showQuestion(currentQuestionIndex);
+        });
+    </script>
+</body>
+</html>
